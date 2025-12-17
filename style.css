@@ -1,0 +1,301 @@
+:root {
+  --bg: #b0c8f8;
+  --bg-2: #272d3b;
+  --card: #1f222a;
+  --accent: #f8b73e;
+  --text: #f6f6f6;
+  --muted: #9a9fb1;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* PAGE LAYOUT – two columns */
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: 310px minmax(0, 900px);
+  gap: 28px;
+  padding: 32px;
+  max-width: 1300px;
+  width: 100%;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  background: var(--bg-2);
+  border-radius: 20px;
+  padding: 26px 22px;
+  text-align: center;
+}
+
+.avatar {
+  width: 130px;
+  height: 130px;
+  border-radius: 26px;
+  margin: 0 auto 16px;
+  background: linear-gradient(135deg, #4f6476, #546e85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-letter {
+  font-size: 3.6rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.name {
+  font-size: 1.2rem;
+  margin-bottom: 4px;
+}
+
+.role {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.chip {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #272b35;
+  font-size: 0.8rem;
+  color: var(--accent);
+}
+
+.info-list {
+  margin-top: 18px;
+  border-top: 1px solid #262a33;
+  padding-top: 14px;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  text-align: left;
+}
+
+.info-item i {
+  font-size: 1rem;
+  color: var(--accent);
+}
+
+.info-item .label {
+  display: block;
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+
+.info-item .value {
+  font-size: 0.8rem;
+}
+
+/* MAIN PANEL */
+
+.main {
+  background: var(--bg-2);
+  border-radius: 20px;
+  padding: 26px 28px;
+}
+
+/* Tabs */
+
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #262a33;
+  padding-bottom: 10px;
+}
+
+.tab-button {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.tab-button.active {
+  background: var(--accent);
+  color: #1b1b1b;
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+h2 {
+  font-size: 1.35rem;
+  margin-bottom: 10px;
+}
+
+h3 {
+  margin-top: 18px;
+  margin-bottom: 8px;
+  font-size: 1rem;
+}
+
+/* General text */
+
+.tab-content p,
+.tab-content li {
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* LONG BOXES INSTEAD OF SMALL CARDS */
+
+/* About / Portfolio items – each one full-width card */
+.cards-grid {
+  display: flex;
+  flex-direction: column;   /* one below another */
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.card {
+  width: 100%;              /* full width of main box */
+  background: var(--card);
+  border-radius: 16px;
+  padding: 14px 16px;
+  font-size: 0.9rem;
+}
+
+.card h4 {
+  margin-bottom: 6px;
+  font-size: 0.95rem;
+}
+
+.card .tag {
+  margin-top: 8px;
+  font-size: 0.8rem;
+  color: var(--accent);
+}
+
+/* Resume timeline (already long box style) */
+
+.timeline {
+  margin-top: 10px;
+  border-left: 2px solid #2b303c;
+  padding-left: 18px;
+}
+
+.timeline-item {
+  margin-bottom: 14px;
+  position: relative;
+}
+
+.timeline-item::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  position: absolute;
+  left: -21px;
+  top: 5px;
+}
+
+.timeline-item h4 {
+  font-size: 0.95rem;
+}
+
+.time {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.timeline-item p,
+.timeline-item ul {
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+.timeline-item ul {
+  padding-left: 18px;
+}
+
+/* Skills – also long boxes */
+
+.skills-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.skill-card {
+  width: 100%;
+  background: var(--card);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 0.9rem;
+}
+
+/* Lists */
+
+.list {
+  margin-top: 6px;
+  padding-left: 20px;
+  font-size: 0.9rem;
+}
+
+/* Contact – long boxes */
+
+.contact-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.contact-grid > div {
+  width: 100%;
+  background: var(--card);
+  border-radius: 16px;
+  padding: 12px 14px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+  font-size: 0.9rem;
+}
+
+.contact-grid h4 {
+  margin-bottom: 4px;
+  font-size: 0.95rem;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .app {
+    grid-template-columns: 1fr;
+    max-width: 100%;
+    padding: 20px;
+  }
+}
