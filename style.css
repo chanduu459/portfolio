@@ -292,10 +292,22 @@ h3 {
 
 /* Responsive */
 
-@media (max-width: 900px) {
-  .app {
-    grid-template-columns: 1fr;
-    max-width: 100%;
-    padding: 20px;
+@media (max-width: 600px) {
+  .name { font-size: 1.1rem; }
+  .role { font-size: 0.75rem; }
+
+  .main {
+    padding: 18px 16px;
+  }
+
+  .tab-button {
+    font-size: 0.8rem;
+    padding: 4px 10px;
+  }
+
+  .tab-content p,
+  .tab-content li {
+    font-size: 0.85rem;
   }
 }
+
